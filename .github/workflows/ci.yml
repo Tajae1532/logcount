@@ -10,12 +10,27 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache #where ccache keeps compiled results
+      CCACHE_BASEDIR: ${{ github.workspace }} #use relative paths so cache hits across runs
+
     steps:
       - name: Check out code
         uses: actions/checkout@v4
 
-      - name: Install Ninja
-        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Install Ninja and ccache
+        run: sudo apt-get update && sudo apt-get install -y ninja-build ccache
+      
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: .ccache
+          key: ccache-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ runner.os }}-
+      
+      - name: Reset ccache stats
+        run: ccache --zero-stats
 
       - name: Configure
         run: cmake --preset release
@@ -25,3 +40,6 @@ jobs:
 
       - name: Test
         run: ctest --preset release
+      
+      - name: ccache stats
+        run: ccache --show-stats
