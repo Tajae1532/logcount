@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "parser.h"
+#include "logparse/parser.h"
 
 // The example log from the problem statement
 static const std::vector<std::string> kExampleLines = {
