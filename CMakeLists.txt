@@ -15,5 +15,7 @@ enable_testing()
 include(cmake/Dependencies.cmake)
 include(GoogleTest)
 
+add_subdirectory(libs/core)
 add_subdirectory(libs/logparse)
+add_subdirectory(libs/junit)
 add_subdirectory(apps/cli)
