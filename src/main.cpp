@@ -36,7 +36,7 @@ int main() {
         "2026-11-20T09:20:11 build=4822 job=lint status=SKIPPED duration=0",
         "2026-11-20T09:31:47 build=4822 job=unit_tests status=FAILED duration=1203",
         "heartbeat ok",
-        "2026-11-20T09:33:02 build=4823 job=compile status=SUCCESS duration=330",\
+        "2026-11-20T09:33:02 build=4823 job=compile status=SUCCESS duration=330",
     };
 
     print_summary(summarize(lines));
