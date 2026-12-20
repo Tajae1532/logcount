@@ -1,4 +1,4 @@
-#pragma core
+#pragma once
 
 #include <string>
 

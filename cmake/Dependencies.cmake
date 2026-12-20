@@ -30,4 +30,17 @@ FetchContent_Declare(
 set(RE2_BUILD_TESTING OFF CACHE BOOL "" FORCE)
 set(RE2_INSTALL OFF CACHE BOOL "" FORCE)  # we don't install; avoids export errors
 
-FetchContent_MakeAvailable(googletest pugixml abseil re2)
+# nlohmann/json: the release tarball is a few hundred KB; the git repo is far bigger
+FetchContent_Declare(
+  json
+  URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+
+FetchContent_Declare(
+  cli11
+  GIT_REPOSITORY https://github.com/CLIUtils/CLI11.git
+  GIT_TAG        v2.7.2
+)
+
+FetchContent_MakeAvailable(googletest pugixml abseil re2 json cli11)

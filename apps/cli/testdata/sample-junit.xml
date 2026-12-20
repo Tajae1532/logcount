@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="build" tests="4">
+    <testcase classname="app.Build" name="Compiles" time="12.1"/>
+    <testcase classname="app.Build" name="ResolvesDependencies" time="3.4">
+      <failure message="Could not resolve dependencies for project com.example:app:jar:1.0">[ERROR] Failed to execute goal on project app: Could not resolve dependencies for project com.example:app:jar:1.0: Could not find artifact com.example:lib:jar:9.9.9 in central (https://repo.maven.apache.org/maven2)</failure>
+    </testcase>
+    <testcase classname="app.Integration" name="StartsServer" time="41.0">
+      <error message="Process crashed">java.lang.OutOfMemoryError: Java heap space</error>
+    </testcase>
+    <testcase classname="app.Integration" name="CallsPaymentsApi" time="30.0">
+      <failure message="java.net.SocketTimeoutException: Read timed out">at com.example.PaymentsClient.call(PaymentsClient.java:88)</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
